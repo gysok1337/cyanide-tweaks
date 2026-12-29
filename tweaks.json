@@ -1,0 +1,33 @@
+{
+  "repoName": "gysok1337 Tweaks",
+  "author": "gysok1337",
+  "tweaks": [
+    {
+      "id": "io.github.gysok1337.mobilegoose",
+      "name": "MobileGoose",
+      "description": "Гусь гуляет по экрану, оставляет следы и приносит записки. На выбор шесть видов птиц и стая до шести участников.",
+      "version": "1.0.0",
+      "symbol": "bird.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/MobileGoose.js"
+    },
+    {
+      "id": "io.github.gysok1337.snow",
+      "name": "Snow",
+      "description": "Снег на домашнем экране и экране блокировки. Можно выбрать экраны, размер снежинок, густоту, скорость и ветер.",
+      "version": "1.0.0",
+      "symbol": "snowflake",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Snow.js"
+    },
+    {
+      "id": "io.github.gysok1337.cylinder",
+      "name": "Cylinder",
+      "description": "Объёмный поворот при перелистывании страниц с иконками. Настраиваются угол, глубина и направление поворота.",
+      "version": "1.0.0",
+      "symbol": "cube.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Cylinder.js"
+    }
+  ]
+}
