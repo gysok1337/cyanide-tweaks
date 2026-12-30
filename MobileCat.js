@@ -185,19 +185,21 @@
     }
     function paint(root,w,h){
     const s=opt.size*.92,y=h-63-s*.35,ledge=h-127-s*.34;
-    const cat=sprite(root,"cat0",s/2,y,s,s*110/156);
+    const cat=box(root,"path",s/2,y,0,0);
+    // Keep the 3D turn on a parent so squashing the jump never flips the sprite.
+    const picture=sprite(cat,"cat0",0,0,s,s*110/156);
     const left=s*.57,right=w-s*.57;
     const path=[0,.28,.32,.38,.43,.48,.64,.68,.72,.76,.96,1];
     animate(cat,"position.x",[left,right,right,w*.68,w*.59,w*.59,w*.59,w*.56,w*.49,w*.48,left,left],17,path);
     animate(cat,"position.y",[y,y,y,ledge-35,ledge,ledge,ledge,ledge,ledge-28,y,y,y],17,path);
-    animate(cat,"transform.scale.x",[1,1,-1,-1,1],17,[0,.28,.31,.98,1]);
-    animate(cat,"transform.scale.y",[1,1,.77,1.05,1,.97,1,.98,1,.92,1,1],17,path);
+    animate(cat,"transform.rotation.y",[0,0,Math.PI,Math.PI,0],17,[0,.28,.31,.98,1]);
+    animate(picture,"transform.scale.y",[1,1,.77,1.05,1,.97,1,.98,1,.92,1,1],17,path);
     const frames=[];
     for(let i=0;i<136;i++){
         const t=i/136;
         frames.push("cat"+(t>.43&&t<.68?9:(t>.32&&t<.43||t>.68&&t<.76)?8:i%8));
     }
-    animate(cat,"contents",frames,17);
+    animate(picture,"contents",frames,17);
 }
     const saved={};
     const token=1+Math.floor(Math.random()*1000000000);
