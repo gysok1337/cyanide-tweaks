@@ -5,8 +5,8 @@
     {
       "id": "io.github.gysok1337.mobilegoose",
       "name": "MobileGoose",
-      "description": "Гусь гуляет по экрану, оставляет следы и приносит записки. На выбор шесть видов птиц и стая до шести участников.",
-      "version": "1.0.0",
+      "description": "Гусь с Mac, жёлтый утёнок и ещё четыре вида птиц. До шести птиц на экране, следы, мемы и записки. Новые настройки размера, скорости и частоты мемов.",
+      "version": "1.1.0",
       "symbol": "bird.fill",
       "author": "gysok1337",
       "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/MobileGoose.js"
@@ -28,6 +28,114 @@
       "symbol": "cube.fill",
       "author": "gysok1337",
       "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Cylinder.js"
+    },
+    {
+      "id": "io.github.gysok1337.aquarium",
+      "name": "Aquarium",
+      "description": "Три вида тропических рыб плавают среди иконок. Можно настроить стайку и пузырьки.",
+      "version": "1.0.0",
+      "symbol": "fish.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Aquarium.js"
+    },
+    {
+      "id": "io.github.gysok1337.rainglass",
+      "name": "RainGlass",
+      "description": "Дождь по стеклу, косые струи и капли, которые собираются и стекают вниз.",
+      "version": "1.0.0",
+      "symbol": "cloud.rain.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/RainGlass.js"
+    },
+    {
+      "id": "io.github.gysok1337.aurora",
+      "name": "Aurora",
+      "description": "Мягкие ленты северного сияния на экране блокировки или домашнем экране.",
+      "version": "1.0.0",
+      "symbol": "lightspectrum.horizontal",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Aurora.js"
+    },
+    {
+      "id": "io.github.gysok1337.mobilecat",
+      "name": "MobileCat",
+      "description": "Рыжий кот гуляет вдоль нижнего края, прыгает и засыпает над доком.",
+      "version": "1.0.0",
+      "symbol": "cat.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/MobileCat.js"
+    },
+    {
+      "id": "io.github.gysok1337.chargingfx",
+      "name": "ChargingFX",
+      "description": "Световое кольцо при подключении питания. Есть предпросмотр без кабеля.",
+      "version": "1.0.0",
+      "symbol": "bolt.circle.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/ChargingFX.js"
+    },
+    {
+      "id": "io.github.gysok1337.batteryisland",
+      "name": "BatteryIsland",
+      "description": "Полоска заряда вокруг Dynamic Island на iPhone 16 Pro. Ширину и положение можно менять.",
+      "version": "1.0.0",
+      "symbol": "battery.75percent",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/BatteryIsland.js"
+    },
+    {
+      "id": "io.github.gysok1337.fireflies",
+      "name": "Fireflies",
+      "description": "Светлячки мягко мерцают и меняют направление. Три оттенка и смешанный режим.",
+      "version": "1.0.0",
+      "symbol": "sparkles",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Fireflies.js"
+    },
+    {
+      "id": "io.github.gysok1337.seasons",
+      "name": "Seasons",
+      "description": "Выбери осенние листья, лепестки сакуры, снежинки или звёздный дождь.",
+      "version": "1.0.0",
+      "symbol": "leaf.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Seasons.js"
+    },
+    {
+      "id": "io.github.gysok1337.vinyl",
+      "name": "Vinyl",
+      "description": "Вращающаяся пластинка. При доступной обложке трека показывает её в центре.",
+      "version": "1.0.0",
+      "symbol": "opticaldisc",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Vinyl.js"
+    },
+    {
+      "id": "io.github.gysok1337.liquiddock",
+      "name": "LiquidDock",
+      "description": "Две волны переливаются в доке под иконками. Регулируются уровень воды и скорость.",
+      "version": "1.0.0",
+      "symbol": "water.waves",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/LiquidDock.js"
+    },
+    {
+      "id": "io.github.gysok1337.fireworks",
+      "name": "Fireworks",
+      "description": "Цветные огни взлетают и рассыпаются в небе. Можно менять количество залпов.",
+      "version": "1.0.0",
+      "symbol": "fireworks",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Fireworks.js"
+    },
+    {
+      "id": "io.github.gysok1337.butterflies",
+      "name": "Butterflies",
+      "description": "Бабочки машут крыльями и ненадолго останавливаются среди иконок.",
+      "version": "1.0.0",
+      "symbol": "ladybug.fill",
+      "author": "gysok1337",
+      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Butterflies.js"
     }
   ]
 }
