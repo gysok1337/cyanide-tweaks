@@ -1,6 +1,7 @@
 // @param: switch | gooseOff | Выключить гуся | false
 // @param: switch | gooseHideHome | Скрыть на домашнем экране | false
 // @param: switch | gooseLock | Экран блокировки | false
+// @param: switch | gooseApps | Поверх приложений (эксперимент) | false
 // @param: slider | gooseSize | Размер (%) | 80 | 55-180
 // @param: slider | gooseSpeed | Скорость (%) | 88 | 40-220
 // @param: switch | gooseBottom | Ходить только внизу | false
@@ -500,9 +501,85 @@
         if (valid(old) && old !== goose) main(old, "removeFromSuperlayer");
         main(host, "setValue:forKey:", valid(goose) ? goose : "0x0", str(key));
     }
+    // A transparent, non-key window in SpringBoard. Scene ordering across
+    // processes is controlled by iOS. Never attach to a third-party window.
+    const windowTag="cyanideGooseWindowV1";
+    function iconWindow(){
+        return get(get(get(r_class("SBIconController"),"sharedInstance"),"viewIfLoaded"),"window");
+    }
+    function displayScene(){
+        const icons=iconWindow(), screen=get(icons,"screen");
+        const rootClass=r_class("SBRootSceneWindow");
+        if(valid(rootClass)&&valid(screen)){
+            const windows=get(get(r_class("UIApplication"),"sharedApplication"),"windows");
+            const n=valid(windows)?Math.min(64,Number(main(windows,"count"))):0;
+            for(let i=0;i<n;i++){
+                const w=main(windows,"objectAtIndex:",i);
+                if(!valid(w)||!yes(main(w,"isKindOfClass:",rootClass))||get(w,"screen")!==screen)continue;
+                const scene=get(w,"windowScene");
+                if(valid(scene))return scene;
+            }
+        }
+        return get(icons,"windowScene");
+    }
+    function closeOverlay(home){
+        const win=main(home,"valueForKey:",str(windowTag));
+        if(!valid(win))return;
+        main(win,"setHidden:",1);
+        main(win,"setRootViewController:","0x0");
+        main(win,"setWindowScene:","0x0");
+        main(home,"setValue:forKey:","0x0",str(windowTag));
+    }
+    function canShow(showHome){
+        const lock=get(r_class("SBLockScreenManager"),"sharedInstance");
+        if(!valid(lock)||!yes(r_responds(lock,"isLockScreenVisible"))||yes(main(lock,"isLockScreenVisible")))return false;
+        if(showHome)return true;
+        // Apps only: err on the side of hiding if the home state is unknown.
+        const icons=iconWindow();
+        return valid(icons)&&yes(get(icons,"isHidden"));
+    }
+    function openOverlay(home,route,showHome){
+        if(typeof setTimeout!=="function")return false;
+        const scene=displayScene(),lock=get(r_class("SBLockScreenManager"),"sharedInstance");
+        if(!valid(scene)||!valid(lock)||!yes(r_responds(lock,"isLockScreenVisible")))return false;
+        const flock=build(route,windowTag);
+        let win=null,vc=null,installed=false;
+        try{
+            win=required(main(main(r_class("UIWindow"),"alloc"),"initWithWindowScene:",scene),"UIWindow");
+            main(win,"setUserInteractionEnabled:",0);
+            main(win,"setAccessibilityElementsHidden:",1);
+            main(win,"setOpaque:",0);
+            const clear=main(r_class("UIColor"),"clearColor");
+            main(win,"setBackgroundColor:",clear);
+            main(win,"setValue:forKey:",number(2),str("windowLevel"));
+            vc=required(main(main(r_class("UIViewController"),"alloc"),"init"),"UIViewController");
+            const view=required(main(vc,"view"),"UIView");
+            main(view,"setUserInteractionEnabled:",0);
+            main(view,"setOpaque:",0);
+            main(view,"setBackgroundColor:",clear);
+            main(win,"setRootViewController:",vc);
+            const target=required(main(view,"layer"),"CALayer");
+            main(target,"addSublayer:",flock);
+            if(main(flock,"superlayer")!==target||yes(main(win,"isUserInteractionEnabled")))return false;
+            main(home,"setValue:forKey:",win,str(windowTag));
+            main(win,"setHidden:",canShow(showHome)?0:1);
+            installed=true;
+            return true;
+        }finally{
+            if(valid(vc))main(vc,"release");
+            if(valid(win)){
+                if(!installed){
+                    main(win,"setHidden:",1);
+                    main(win,"setWindowScene:","0x0");
+                    main(home,"setValue:forKey:","0x0",str(windowTag));
+                }
+                main(win,"release");
+            }
+        }
+    }
     // A newly created Cover Sheet can replace the old view after unlocking.
     // Reacquire both views on each check. Only the current session may attach.
-    function followLock(anchor) {
+    function followScreens(anchor,overlay,showHome,showLock) {
         if (typeof setTimeout !== "function") return;
         // A numeric token also distinguishes a reallocated layer at the same address.
         const token = 1 + Math.floor(Math.random() * 1000000000);
@@ -513,6 +590,15 @@
                 if (!valid(current) || current !== anchor) return;
                 const saved = main(current, "valueForKey:", str(runTag));
                 if (!valid(saved) || Number(main(saved, "integerValue")) !== token) return;
+                if(overlay){
+                    const win=main(current,"valueForKey:",str(windowTag));
+                    if(valid(win)){
+                        const hide=!canShow(showHome);
+                        if(yes(main(win,"isHidden"))!==hide)main(win,"setHidden:",hide?1:0);
+                    }
+                }
+                if(overlay)setTimeout(check,750);
+                if(!showLock)return;
                 const goose = main(current, "valueForKey:", str(pendingTag));
                 if (!valid(goose)) return;
                 const target = lockLayer();
@@ -522,19 +608,21 @@
                     replace(target, lockTag, goose);
                     log("[MobileGoose] Гусь на экране блокировки");
                 }
-                setTimeout(check, 4000);
+                if(!overlay)setTimeout(check, 4000);
             } catch (e) {
                 log("[MobileGoose] Обновление блокировки: " + String(e));
             } finally { releaseAll(); }
         }
-        setTimeout(check, 2000);
+        setTimeout(check, overlay?750:2000);
     }
     try {
         const off = flag("gooseOff", typeof gooseOff === "undefined" ? undefined : gooseOff);
         const showHome = !off && !flag("gooseHideHome", typeof gooseHideHome === "undefined" ? undefined : gooseHideHome);
         const showLock = !off && flag("gooseLock", typeof gooseLock === "undefined" ? undefined : gooseLock);
+        const apps = !off && flag("gooseApps",typeof gooseApps==="undefined"?undefined:gooseApps);
+        let overlay=false;
         const home = homeLayer();
-        const route = (showHome || showLock) ? plan(home) : null;
+        const route = (showHome || showLock || apps) ? plan(home) : null;
         if(route&&route.notes){
             const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
             const pics=shuffle(art.pics),notes=shuffle(art.notes);
@@ -549,9 +637,15 @@
                 if (valid(parent)) replace(parent, lockTag, null);
                 main(home, "setValue:forKey:", "0x0", str(pendingTag));
             }
-            replace(home, homeTag, showHome ? build(route, homeTag) : null);
-            if (showHome) log("[MobileGoose] Домашний экран включён");
-        } else if (showHome) log("[MobileGoose] Домашний экран не найден");
+            closeOverlay(home);
+            if(apps){
+                try{overlay=openOverlay(home,route,showHome);}
+                catch(e){log("[MobileGoose] "+String(e));}
+                log(overlay?"[MobileGoose] Окно создано. Проверь видимость в приложении.":"[MobileGoose] Окно недоступно, используются обычные экраны");
+            }
+            replace(home, homeTag, showHome&&!overlay ? build(route, homeTag) : null);
+            if (showHome&&!overlay) log("[MobileGoose] Домашний экран включён");
+        } else if (showHome||apps) log("[MobileGoose] Домашний экран не найден");
         const lock = lockLayer();
         if (showLock) {
             const goose = build(route, lockTag);
@@ -563,12 +657,12 @@
             }
             if (valid(home)) {
                 main(home, "setValue:forKey:", goose, str(pendingTag));
-                followLock(home);
             }
         } else {
             replace(lock, lockTag, null);
-            if (!showHome) log("[MobileGoose] Гусь выключен");
+            if (!showHome&&!overlay) log("[MobileGoose] Гусь выключен");
         }
+        if(valid(home)&&(overlay||showLock))followScreens(home,overlay,showHome,showLock);
     } catch (e) {
         log("[MobileGoose] " + String(e));
     } finally { releaseAll(); }

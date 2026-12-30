@@ -5,8 +5,8 @@
     {
       "id": "io.github.gysok1337.mobilegoose",
       "name": "MobileGoose",
-      "description": "Гусь с Mac, жёлтый утёнок и ещё четыре вида птиц. До шести птиц на экране, следы, мемы и записки. Новые настройки размера, скорости и частоты мемов.",
-      "version": "1.1.0",
+      "description": "Шесть видов птиц, следы, мемы и записки. Экспериментальный режим поверх приложений по умолчанию выключен.",
+      "version": "1.2.0",
       "symbol": "bird.fill",
       "author": "gysok1337",
       "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/MobileGoose.js"
@@ -19,15 +19,6 @@
       "symbol": "snowflake",
       "author": "gysok1337",
       "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Snow.js"
-    },
-    {
-      "id": "io.github.gysok1337.cylinder",
-      "name": "Cylinder",
-      "description": "Объёмный поворот при перелистывании страниц с иконками. Настраиваются угол, глубина и направление поворота.",
-      "version": "1.0.0",
-      "symbol": "cube.fill",
-      "author": "gysok1337",
-      "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/Cylinder.js"
     },
     {
       "id": "io.github.gysok1337.aquarium",
@@ -59,8 +50,8 @@
     {
       "id": "io.github.gysok1337.mobilecat",
       "name": "MobileCat",
-      "description": "Рыжий кот гуляет вдоль нижнего края, прыгает и засыпает над доком.",
-      "version": "1.0.1",
+      "description": "Рыжий кот гуляет вдоль дока, садится, моргает и разворачивается. Объёмная покадровая анимация без прыжков.",
+      "version": "2.0.0",
       "symbol": "cat.fill",
       "author": "gysok1337",
       "scriptURL": "https://gysok1337.github.io/cyanide-tweaks/MobileCat.js"
